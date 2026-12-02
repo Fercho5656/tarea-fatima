@@ -12,7 +12,7 @@ const serializedProducts = await getSerializedProducts();
   activePage="cart"
   products={serializedProducts}
 >
-  <div class="max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-xl">
+  <div class="max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin py-6 md:py-gutter-xl">
     <CartPageView products={serializedProducts} client:load />
   </div>
 </Layout>

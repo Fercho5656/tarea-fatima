@@ -131,12 +131,12 @@ onMounted(() => {
             </div>
           </div>
 
-          <div class="flex items-center justify-between sm:justify-end gap-gutter-md">
+          <div class="flex items-center justify-between sm:justify-end gap-gutter-md pt-3 border-t border-light-outline-variant sm:border-t-0 sm:pt-0">
             <div class="inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-low">
               <button
                 type="button"
                 :aria-label="`Disminuir cantidad de ${product.name}`"
-                class="w-9 h-9 inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-high rounded-l-full cursor-pointer"
+                class="w-10 h-10 inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-high rounded-l-full cursor-pointer"
                 @click="decrementItem(product.id)"
               >
                 <AppIcon name="remove" size-class="w-4 h-4" />
@@ -147,7 +147,7 @@ onMounted(() => {
               <button
                 type="button"
                 :aria-label="`Aumentar cantidad de ${product.name}`"
-                class="w-9 h-9 inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-high rounded-r-full cursor-pointer"
+                class="w-10 h-10 inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-high rounded-r-full cursor-pointer"
                 @click="incrementItem(product.id)"
               >
                 <AppIcon name="add" size-class="w-4 h-4" />
@@ -161,7 +161,7 @@ onMounted(() => {
             <button
               type="button"
               :aria-label="`Eliminar ${product.name}`"
-              class="w-9 h-9 inline-flex items-center justify-center rounded-full text-light-on-surface-variant hover:text-light-error hover:bg-light-error-container cursor-pointer"
+              class="w-10 h-10 inline-flex items-center justify-center rounded-full text-light-on-surface-variant hover:text-light-error hover:bg-light-error-container cursor-pointer"
               @click="removeItem(product.id)"
             >
               <AppIcon name="delete" size-class="w-4 h-4" />
@@ -171,7 +171,7 @@ onMounted(() => {
 
         <!-- Complementary Quick-Add Strip -->
         <div class="mt-gutter-lg pt-gutter-lg border-t border-light-outline-variant">
-          <div class="flex items-center justify-between mb-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-gutter-md">
             <h2 class="font-headline text-headline-md text-light-on-surface">
               Completa tu escritorio
             </h2>
@@ -217,7 +217,7 @@ onMounted(() => {
       </section>
 
       <!-- Right: Order Summary -->
-      <aside class="lg:col-span-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg sticky top-24">
+      <aside class="lg:col-span-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg lg:sticky lg:top-24">
         <div class="border-b border-light-outline-variant pb-gutter-md">
           <h2 class="font-headline text-headline-md text-light-on-surface">
             Resumen del Pedido

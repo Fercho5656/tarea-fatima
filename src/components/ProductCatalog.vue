@@ -72,7 +72,7 @@ function handleAddToCart(productId: string) {
       </div>
 
       <div
-        class="flex flex-wrap items-center gap-gutter-sm"
+        class="flex flex-nowrap overflow-x-auto no-scrollbar -mx-gutter-md px-gutter-md sm:mx-0 sm:px-0 sm:flex-wrap items-center gap-gutter-sm"
         role="tablist"
         aria-label="Filtrar por categoría"
       >
@@ -83,7 +83,7 @@ function handleAddToCart(productId: string) {
           role="tab"
           :aria-selected="activeFilter === cat.id"
           :class="[
-            'rounded-full px-4 py-2 font-label text-label-lg transition-colors duration-150 cursor-pointer',
+            'shrink-0 min-h-[40px] rounded-full px-4 py-2 font-label text-label-lg transition-colors duration-150 cursor-pointer',
             activeFilter === cat.id
               ? 'bg-light-primary text-light-on-primary'
               : 'border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high',
@@ -141,7 +141,7 @@ function handleAddToCart(productId: string) {
           <button
             type="button"
             :class="[
-              'w-full inline-flex items-center justify-center gap-gutter-sm rounded-full px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer',
+              'w-full min-h-[44px] inline-flex items-center justify-center gap-gutter-sm rounded-full px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer',
               recentlyAddedId === product.id
                 ? 'bg-light-secondary-container text-light-on-secondary-container'
                 : 'bg-light-primary text-light-on-primary hover:bg-light-primary-container',

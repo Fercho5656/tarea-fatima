@@ -15,15 +15,15 @@ const serializedProducts = await getSerializedProducts();
   products={serializedProducts}
 >
   <!-- HERO / LANDING PAGE -->
-  <section id="inicio" class="max-w-7xl mx-auto px-gutter-md md:px-page-margin pt-gutter-xl pb-section">
+  <section id="inicio" class="max-w-7xl mx-auto px-gutter-md md:px-page-margin pt-6 pb-12 md:pt-gutter-xl md:pb-section">
     <!-- Oversized Editorial Wordmark with Volt Loop -->
     <div class="flex flex-col gap-gutter-sm mb-gutter-lg">
       <div class="relative py-2">
         <div
-          class="hero-volt-ring pointer-events-none hidden md:block absolute -inset-x-3 top-2 bottom-2 rounded-full border-4 border-light-secondary-container"
+          class="hero-volt-ring pointer-events-none block absolute -inset-x-1 md:-inset-x-3 top-1.5 bottom-1.5 md:top-2 md:bottom-2 rounded-full border-2 md:border-4 border-light-secondary-container"
           aria-hidden="true"
         ></div>
-        <h1 class="hero-wordmark relative z-10 font-display text-display-xl-mobile md:text-display-xl text-light-primary uppercase tracking-tight text-balance">
+        <h1 class="hero-wordmark relative z-10 font-display text-[36px] leading-[1.02] sm:text-[56px] md:text-display-xl text-light-primary uppercase tracking-tight text-balance">
           FILAMENTO ART
         </h1>
       </div>
@@ -44,14 +44,14 @@ const serializedProducts = await getSerializedProducts();
     <!-- Hero Visual Showcase -->
     <div
       id="hero-stage"
-      class="hero-stage relative rounded-lg overflow-hidden bg-light-surface-container-high border border-light-outline-variant"
+      class="hero-stage relative min-h-[480px] sm:min-h-[540px] md:min-h-[600px] flex flex-col justify-between rounded-lg overflow-hidden bg-light-surface-container-high border border-light-outline-variant"
     >
       <!-- Oversized Background Watermark -->
       <div
         class="hero-watermark pointer-events-none select-none absolute inset-x-0 top-6 flex justify-center overflow-hidden z-10"
         aria-hidden="true"
       >
-        <span class="font-display text-display-xl text-light-primary/65 uppercase tracking-tight whitespace-nowrap">
+        <span class="font-display text-[44px] leading-none sm:text-[72px] md:text-display-xl text-light-primary/65 uppercase tracking-tight whitespace-nowrap">
           OBJETOS 3D
         </span>
       </div>
@@ -66,10 +66,26 @@ const serializedProducts = await getSerializedProducts();
         loading="eager"
         fetchpriority="high"
         decoding="sync"
-        class="hero-image w-full h-[460px] md:h-[600px] object-cover"
+        class="hero-image absolute inset-0 w-full h-full object-cover"
       />
 
-      <!-- Floating Spec Callouts -->
+      <!-- Mobile Spec Callouts -->
+      <div class="flex md:hidden relative z-20 p-4 gap-2 flex-wrap">
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-lowest/95 border border-light-outline-variant px-3 py-1">
+          <span class="w-2 h-2 rounded-full bg-light-secondary-container border border-light-primary" aria-hidden="true"></span>
+          <span class="font-label text-[10px] uppercase tracking-wider text-light-on-surface">
+            Resolución 0.12 mm
+          </span>
+        </div>
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-light-primary-container/95 border border-light-outline px-3 py-1">
+          <span class="w-2 h-2 rounded-full bg-light-secondary-container" aria-hidden="true"></span>
+          <span class="font-label text-[10px] uppercase tracking-wider text-light-on-primary-container">
+            PLA Bio-Satinado
+          </span>
+        </div>
+      </div>
+
+      <!-- Desktop Floating Spec Callouts -->
       <div class="hero-callout hidden md:flex items-center gap-gutter-sm absolute top-10 right-10 z-20 rounded-full bg-light-surface-container-lowest/95 border border-light-outline-variant px-4 py-2">
         <span class="w-2.5 h-2.5 rounded-full bg-light-secondary-container border border-light-primary" aria-hidden="true"></span>
         <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface">
@@ -85,10 +101,10 @@ const serializedProducts = await getSerializedProducts();
       </div>
 
       <!-- Bottom Gradient Scrim -->
-      <div class="absolute inset-0 bg-gradient-to-t from-light-primary/90 via-light-primary/30 to-transparent z-10"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-light-primary/95 via-light-primary/50 to-light-primary/15 md:from-light-primary/90 md:via-light-primary/30 md:to-transparent z-10"></div>
 
       <!-- Hero Overlay Content -->
-      <div class="hero-overlay absolute inset-x-0 bottom-0 z-20 p-gutter-lg md:p-gutter-xl flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+      <div class="hero-overlay relative z-20 mt-auto p-5 sm:p-gutter-lg md:p-gutter-xl flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
         <div class="max-w-xl flex flex-col gap-gutter-sm">
           <span class="inline-flex w-fit items-center gap-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm uppercase tracking-wider">
             Nueva Colección 2026
@@ -96,15 +112,15 @@ const serializedProducts = await getSerializedProducts();
           <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary text-balance">
             Diseño paramétrico impreso capa a capa para tu espacio.
           </h2>
-          <p class="font-body text-body-lg text-light-on-primary-container text-pretty">
+          <p class="font-body text-body-md sm:text-body-lg text-light-on-primary-container text-pretty">
             Diseñamos y fabricamos objetos funcionales, iluminación escultórica y piezas de escritorio en impresión 3D de alta resolución con polímeros sustentables.
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+        <div class="flex flex-wrap items-center gap-gutter-sm shrink-0 w-full sm:w-auto">
           <a
             href="#catalogo"
-            class="magnetic-btn inline-flex items-center gap-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface pl-gutter-lg pr-2 py-2 font-label text-label-lg transition-transform duration-150 hover:scale-[1.03]"
+            class="magnetic-btn w-full sm:w-auto inline-flex items-center justify-between sm:justify-start gap-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface pl-gutter-lg pr-2 py-2 font-label text-label-lg transition-transform duration-150 hover:scale-[1.03]"
           >
             <span>Explorar catálogo</span>
             <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container">
@@ -120,7 +136,7 @@ const serializedProducts = await getSerializedProducts();
   </section>
 
   <!-- PRESENTACIÓN DE LA EMPRESA & PROPUESTA DE VALOR -->
-  <section id="nosotros" class="max-w-7xl mx-auto px-gutter-md md:px-page-margin pb-section">
+  <section id="nosotros" class="max-w-7xl mx-auto px-gutter-md md:px-page-margin pb-12 md:pb-section">
     <div class="studio-reveal grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start mb-gutter-xl">
       <div class="lg:col-span-4 flex flex-col gap-gutter-md">
         <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">
@@ -201,7 +217,7 @@ const serializedProducts = await getSerializedProducts();
   </section>
 
   <!-- CATÁLOGO DE PRODUCTOS -->
-  <section id="catalogo" class="max-w-7xl mx-auto px-gutter-md md:px-page-margin pb-section">
+  <section id="catalogo" class="max-w-7xl mx-auto px-gutter-md md:px-page-margin pb-12 md:pb-section">
     <ProductCatalog products={serializedProducts} client:load />
   </section>
 </Layout>
@@ -247,9 +263,10 @@ const serializedProducts = await getSerializedProducts();
       stagger: 0.45,
     });
 
-    // 4. Smooth mousemove parallax on hero stage
+    // 4. Smooth mousemove parallax on hero stage (desktop fine pointers only)
+    const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const heroStage = document.getElementById('hero-stage');
-    if (heroStage) {
+    if (heroStage && isFinePointer) {
       const wmX = gsap.quickTo('.hero-watermark', 'x', { duration: 0.6, ease: 'power2.out' });
       const wmY = gsap.quickTo('.hero-watermark', 'y', { duration: 0.6, ease: 'power2.out' });
       const calloutX = gsap.quickTo('.hero-callout', 'x', { duration: 0.6, ease: 'power2.out' });
@@ -282,18 +299,20 @@ const serializedProducts = await getSerializedProducts();
       },
     });
 
-    // 6. Magnetic hover pull on CTA buttons
-    document.querySelectorAll<HTMLElement>('.magnetic-btn').forEach((btn) => {
-      btn.addEventListener('mousemove', (e) => {
-        const rect = btn.getBoundingClientRect();
-        const x = (e.clientX - rect.left - rect.width / 2) * 0.2;
-        const y = (e.clientY - rect.top - rect.height / 2) * 0.2;
-        gsap.to(btn, { x, y, duration: 0.3, ease: 'power2.out' });
+    // 6. Magnetic hover pull on CTA buttons (desktop fine pointers only)
+    if (isFinePointer) {
+      document.querySelectorAll<HTMLElement>('.magnetic-btn').forEach((btn) => {
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const x = (e.clientX - rect.left - rect.width / 2) * 0.2;
+          const y = (e.clientY - rect.top - rect.height / 2) * 0.2;
+          gsap.to(btn, { x, y, duration: 0.3, ease: 'power2.out' });
+        });
+        btn.addEventListener('mouseleave', () => {
+          gsap.to(btn, { x: 0, y: 0, duration: 0.45, ease: 'elastic.out(1, 0.4)' });
+        });
       });
-      btn.addEventListener('mouseleave', () => {
-        gsap.to(btn, { x: 0, y: 0, duration: 0.45, ease: 'elastic.out(1, 0.4)' });
-      });
-    });
+    }
 
     // 7. Studio section & metric counters
     gsap.from('.studio-reveal', {

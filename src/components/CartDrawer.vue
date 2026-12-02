@@ -63,7 +63,7 @@ onUnmounted(() => {
     ></div>
 
     <div
-      class="relative z-10 h-full w-full max-w-md bg-light-surface-container-lowest text-light-on-surface border-l border-light-outline-variant flex flex-col shadow-2xl"
+      class="relative z-10 h-[100dvh] w-full max-w-md bg-light-surface-container-lowest text-light-on-surface border-l border-light-outline-variant flex flex-col shadow-2xl"
     >
       <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-light-outline-variant">
         <h2 id="drawer-right-title" class="font-headline text-headline-md text-light-on-surface">
@@ -119,7 +119,7 @@ onUnmounted(() => {
               <button
                 type="button"
                 :aria-label="`Disminuir cantidad de ${product.name}`"
-                class="w-8 h-8 inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-high rounded-l-full cursor-pointer"
+                class="w-10 h-10 inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-high rounded-l-full cursor-pointer"
                 @click="decrementItem(product.id)"
               >
                 <AppIcon name="remove" size-class="w-4 h-4" />
@@ -130,7 +130,7 @@ onUnmounted(() => {
               <button
                 type="button"
                 :aria-label="`Aumentar cantidad de ${product.name}`"
-                class="w-8 h-8 inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-high rounded-r-full cursor-pointer"
+                class="w-10 h-10 inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-high rounded-r-full cursor-pointer"
                 @click="incrementItem(product.id)"
               >
                 <AppIcon name="add" size-class="w-4 h-4" />
@@ -144,7 +144,7 @@ onUnmounted(() => {
             <button
               type="button"
               :aria-label="`Eliminar ${product.name}`"
-              class="w-8 h-8 inline-flex items-center justify-center rounded-full text-light-on-surface-variant hover:text-light-error hover:bg-light-error-container cursor-pointer"
+              class="w-10 h-10 inline-flex items-center justify-center rounded-full text-light-on-surface-variant hover:text-light-error hover:bg-light-error-container cursor-pointer"
               @click="removeItem(product.id)"
             >
               <AppIcon name="delete" size-class="w-4 h-4" />
@@ -153,7 +153,7 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <footer class="p-gutter-lg border-t border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-sm">
+      <footer class="p-gutter-lg pb-[max(16px,env(safe-area-inset-bottom))] border-t border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-sm">
         <div class="flex items-center justify-between text-body-md">
           <span class="text-light-on-surface-variant">Subtotal</span>
           <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">

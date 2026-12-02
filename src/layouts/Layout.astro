@@ -50,10 +50,10 @@ const { title, description, activePage, products } = Astro.props;
         <span class="font-label text-label-sm uppercase tracking-wider">
           Impresión 3D de precisión · Hecho en taller
         </span>
-        <span class="font-label text-label-sm uppercase tracking-wider">
+        <span class="font-label text-label-sm uppercase tracking-wider hidden sm:inline">
           PLA Bio-Satinado &amp; PETG Técnico
         </span>
-        <span class="font-label text-label-sm uppercase tracking-wider hidden sm:inline">
+        <span class="font-label text-label-sm uppercase tracking-wider hidden md:inline">
           Envíos a todo el país en 48 hs
         </span>
       </div>
@@ -61,17 +61,17 @@ const { title, description, activePage, products } = Astro.props;
 
     <!-- Sticky Site Header -->
     <header class="sticky top-0 z-30 bg-light-background/95 backdrop-blur-sm border-b border-light-outline-variant">
-      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
-        <a href="/#inicio" class="flex items-center gap-gutter-sm group">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-3 md:py-gutter-md flex items-center justify-between gap-gutter-sm md:gap-gutter-md">
+        <a href="/#inicio" class="flex items-center gap-gutter-sm group min-w-0">
           <Image
             src={logoImg}
             alt="Logo de Filamento Art"
             width={40}
             height={40}
             loading="eager"
-            class="w-10 h-10 object-contain rounded-full bg-light-surface-container-lowest p-0.5 border border-light-outline-variant"
+            class="w-8 h-8 sm:w-10 sm:h-10 object-contain rounded-full bg-light-surface-container-lowest p-0.5 border border-light-outline-variant shrink-0"
           />
-          <span class="font-headline text-headline-md text-light-on-surface tracking-tight">
+          <span class="font-headline text-lg sm:text-headline-md text-light-on-surface tracking-tight whitespace-nowrap truncate">
             Filamento Art
           </span>
         </a>
@@ -115,10 +115,62 @@ const { title, description, activePage, products } = Astro.props;
           </a>
         </nav>
 
-        <div class="flex items-center gap-gutter-sm">
+        <div class="flex items-center gap-2 shrink-0">
           <CartHeaderButton client:load />
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            aria-label="Abrir menú de navegación"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high transition-colors cursor-pointer"
+          >
+            <svg id="mobile-menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+            </svg>
+            <svg id="mobile-menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
         </div>
       </div>
+
+      <!-- Mobile Navigation Panel -->
+      <nav
+        id="mobile-nav"
+        aria-label="Navegación móvil"
+        class="hidden md:hidden border-t border-light-outline-variant bg-light-surface-container-low px-gutter-md py-3"
+      >
+        <div class="flex flex-col gap-1">
+          <a
+            href="/#inicio"
+            class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded font-label text-label-lg uppercase tracking-wider text-light-on-surface hover:bg-light-surface-container-high"
+          >
+            Inicio
+          </a>
+          <a
+            href="/#nosotros"
+            class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded font-label text-label-lg uppercase tracking-wider text-light-on-surface hover:bg-light-surface-container-high"
+          >
+            Estudio
+          </a>
+          <a
+            href="/#catalogo"
+            class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded font-label text-label-lg uppercase tracking-wider text-light-on-surface hover:bg-light-surface-container-high"
+          >
+            Catálogo
+          </a>
+          <a
+            href="/carrito"
+            class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded font-label text-label-lg uppercase tracking-wider text-light-on-surface hover:bg-light-surface-container-high"
+          >
+            Mi Carrito
+          </a>
+        </div>
+      </nav>
     </header>
 
     <main id="main-content" class="flex-1">
@@ -172,7 +224,7 @@ const { title, description, activePage, products } = Astro.props;
         </div>
       </div>
       <div class="bg-light-primary-container text-light-on-primary-container py-3 px-gutter-md md:px-page-margin">
-        <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-center sm:text-left">
           <span class="font-label text-label-sm">© 2026 Filamento Art · Todos los derechos reservados</span>
           <span class="font-mono text-mono-sm">PLA · PETG · TPU</span>
         </div>
@@ -181,5 +233,40 @@ const { title, description, activePage, products } = Astro.props;
 
     <CartDrawer products={products} client:load />
     <QuoteModal products={products} client:load />
+
+    <script is:inline>
+      (function () {
+        var btn = document.getElementById('mobile-menu-toggle');
+        var nav = document.getElementById('mobile-nav');
+        var iconOpen = document.getElementById('mobile-menu-icon-open');
+        var iconClose = document.getElementById('mobile-menu-icon-close');
+        if (!btn || !nav) return;
+
+        function setOpen(open) {
+          nav.classList.toggle('hidden', !open);
+          btn.setAttribute('aria-expanded', String(open));
+          btn.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+          if (iconOpen) iconOpen.classList.toggle('hidden', open);
+          if (iconClose) iconClose.classList.toggle('hidden', !open);
+        }
+
+        btn.addEventListener('click', function () {
+          var isOpen = btn.getAttribute('aria-expanded') === 'true';
+          setOpen(!isOpen);
+        });
+
+        nav.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            setOpen(false);
+          });
+        });
+
+        window.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+            setOpen(false);
+          }
+        });
+      })();
+    </script>
   </body>
 </html>

@@ -26,11 +26,11 @@ watch(lastAddedAt, () => {
   <button
     type="button"
     aria-label="Abrir carrito de compras"
-    class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg transition-colors duration-150 ease-out hover:bg-light-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer"
+    class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-3 sm:px-gutter-md py-2 min-h-[40px] font-label text-label-lg transition-colors duration-150 ease-out hover:bg-light-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer"
     @click="openDrawer"
   >
     <AppIcon name="shopping_bag" size-class="w-4 h-4" />
-    <span>Carrito</span>
+    <span class="hidden min-[380px]:inline">Carrito</span>
     <span
       v-if="totalQuantity > 0"
       ref="badgeRef"

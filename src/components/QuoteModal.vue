@@ -95,7 +95,7 @@ onUnmounted(() => {
   <div
     v-if="isQuoteModalOpen"
     id="quote-modal-root"
-    class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md overflow-y-auto"
+    class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-gutter-md overflow-y-auto"
     role="dialog"
     aria-modal="true"
     aria-labelledby="quote-modal-title"
@@ -109,7 +109,7 @@ onUnmounted(() => {
 
     <div
       id="quote-modal-sheet"
-      class="relative z-10 w-full max-w-2xl rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-2xl overflow-hidden my-auto"
+      class="relative z-10 w-full max-w-2xl max-h-[92dvh] flex flex-col rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-2xl overflow-hidden my-auto"
     >
       <!-- Header -->
       <header class="bg-light-primary-container text-light-on-primary-container px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
@@ -132,7 +132,7 @@ onUnmounted(() => {
       </header>
 
       <!-- Body -->
-      <div class="p-gutter-lg flex flex-col gap-gutter-lg max-h-[75vh] overflow-y-auto">
+      <div class="p-4 sm:p-gutter-lg flex flex-col gap-gutter-md sm:gap-gutter-lg flex-1 overflow-y-auto">
         <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-md">
           <div class="flex flex-col">
             <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">
@@ -174,8 +174,28 @@ onUnmounted(() => {
           </label>
         </div>
 
-        <!-- Items Table -->
-        <div class="overflow-x-auto border border-light-outline-variant rounded">
+        <!-- Mobile Items List -->
+        <div class="sm:hidden print:hidden flex flex-col gap-2">
+          <div
+            v-for="{ product, qty } in detailedItems"
+            :key="product.id"
+            class="rounded border border-light-outline-variant bg-light-surface-container-low p-3 flex items-start justify-between gap-2"
+          >
+            <div class="min-w-0">
+              <div class="font-title text-title-md text-light-on-surface">{{ product.name }}</div>
+              <div class="font-label text-label-sm text-light-on-surface-variant">{{ product.spec }}</div>
+              <div class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums mt-1">
+                {{ qty }} × {{ formatPrice(product.price) }}
+              </div>
+            </div>
+            <div class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0">
+              {{ formatPrice(product.price * qty) }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop & Print Items Table -->
+        <div class="hidden sm:block print:block overflow-x-auto border border-light-outline-variant rounded">
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
@@ -247,10 +267,10 @@ onUnmounted(() => {
       </div>
 
       <!-- Footer Actions -->
-      <footer class="no-print px-gutter-lg py-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex flex-wrap items-center justify-end gap-gutter-sm">
+      <footer class="no-print px-4 sm:px-gutter-lg py-gutter-md border-t border-light-outline-variant bg-light-surface-container-low grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-end gap-2 sm:gap-gutter-sm">
         <button
           type="button"
-          class="inline-flex items-center gap-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2 font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-high cursor-pointer"
+          class="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2 font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-high cursor-pointer"
           @click="copyQuoteSummary"
         >
           <AppIcon :name="copied ? 'check' : 'copy'" size-class="w-4 h-4" />
@@ -259,7 +279,7 @@ onUnmounted(() => {
 
         <button
           type="button"
-          class="inline-flex items-center gap-2 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg hover:bg-light-primary-container cursor-pointer"
+          class="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-lg hover:bg-light-primary-container cursor-pointer"
           @click="printQuote"
         >
           <AppIcon name="print" size-class="w-4 h-4" />
@@ -268,7 +288,7 @@ onUnmounted(() => {
 
         <button
           type="button"
-          class="inline-flex items-center gap-2 rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-2 font-label text-label-lg hover:brightness-95 cursor-pointer"
+          class="col-span-2 sm:col-span-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-2 font-label text-label-lg hover:brightness-95 cursor-pointer"
           @click="closeQuoteModal"
         >
           <span>Cerrar</span>
