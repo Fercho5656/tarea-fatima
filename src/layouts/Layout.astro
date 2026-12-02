@@ -1,0 +1,185 @@
+---
+import { Image } from 'astro:assets';
+import logoImg from '../assets/images/logo.png';
+import CartHeaderButton from '../components/CartHeaderButton.vue';
+import CartDrawer from '../components/CartDrawer.vue';
+import QuoteModal from '../components/QuoteModal.vue';
+import type { SerializedProduct } from '../data/products';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  activePage: 'home' | 'cart';
+  products: SerializedProduct[];
+}
+
+const { title, description, activePage, products } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body class="bg-light-background text-light-on-background font-body min-h-screen flex flex-col">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-light-primary focus:text-light-on-primary focus:px-4 focus:py-2 focus:font-label focus:text-label-lg"
+    >
+      Saltar al contenido principal
+    </a>
+
+    <!-- Fixed Scroll Progress Bar -->
+    <div
+      id="scroll-progress"
+      class="fixed top-0 left-0 right-0 h-[3px] bg-volt z-50 origin-left scale-x-0 pointer-events-none"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Top Editorial Ticker Bar -->
+    <div class="bg-light-primary-container text-light-on-primary-container py-2 px-gutter-md border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-sm">
+        <span class="font-label text-label-sm uppercase tracking-wider">
+          Impresión 3D de precisión · Hecho en taller
+        </span>
+        <span class="font-label text-label-sm uppercase tracking-wider">
+          PLA Bio-Satinado &amp; PETG Técnico
+        </span>
+        <span class="font-label text-label-sm uppercase tracking-wider hidden sm:inline">
+          Envíos a todo el país en 48 hs
+        </span>
+      </div>
+    </div>
+
+    <!-- Sticky Site Header -->
+    <header class="sticky top-0 z-30 bg-light-background/95 backdrop-blur-sm border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="/#inicio" class="flex items-center gap-gutter-sm group">
+          <Image
+            src={logoImg}
+            alt="Logo de Filamento Art"
+            width={40}
+            height={40}
+            loading="eager"
+            class="w-10 h-10 object-contain rounded-full bg-light-surface-container-lowest p-0.5 border border-light-outline-variant"
+          />
+          <span class="font-headline text-headline-md text-light-on-surface tracking-tight">
+            Filamento Art
+          </span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-xl">
+          <a
+            href="/#inicio"
+            aria-current={activePage === 'home' ? 'page' : undefined}
+            class:list={[
+              'font-label text-label-lg uppercase tracking-wider transition-colors duration-150',
+              activePage === 'home'
+                ? 'text-light-on-surface hover:text-light-secondary'
+                : 'text-light-on-surface-variant hover:text-light-on-surface',
+            ]}
+          >
+            Inicio
+          </a>
+          <a
+            href="/#nosotros"
+            class="font-label text-label-lg uppercase tracking-wider text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-150"
+          >
+            Estudio
+          </a>
+          <a
+            href="/#catalogo"
+            class="font-label text-label-lg uppercase tracking-wider text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-150"
+          >
+            Catálogo
+          </a>
+          <a
+            href="/carrito"
+            aria-current={activePage === 'cart' ? 'page' : undefined}
+            class:list={[
+              'font-label text-label-lg uppercase tracking-wider transition-colors duration-150',
+              activePage === 'cart'
+                ? 'text-light-on-surface underline underline-offset-8 decoration-2'
+                : 'text-light-on-surface-variant hover:text-light-on-surface',
+            ]}
+          >
+            Mi Carrito
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <CartHeaderButton client:load />
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <!-- Editorial Footer -->
+    <footer class="bg-light-surface-container-high border-t border-light-outline-variant mt-auto">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <Image
+              src={logoImg}
+              alt="Filamento Art"
+              width={36}
+              height={36}
+              loading="lazy"
+              class="w-9 h-9 object-contain rounded-full bg-light-surface-container-lowest p-0.5 border border-light-outline-variant"
+            />
+            <span class="font-headline text-headline-md text-light-on-surface">
+              Filamento Art
+            </span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-sm text-pretty">
+            Estudio de diseño e impresión 3D. Objetos funcionales fabricados capa a capa con materiales sustentables.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant mb-1">
+            Taller
+          </span>
+          <span class="font-body text-body-md text-light-on-surface">
+            Av. Diseño Industrial 480
+          </span>
+          <span class="font-body text-body-md text-light-on-surface-variant">
+            hola@filamentoart.com
+          </span>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant mb-1">
+            Navegación
+          </span>
+          <div class="flex flex-wrap gap-gutter-md">
+            <a href="/#inicio" class="font-body text-body-md text-light-on-surface hover:underline">Inicio</a>
+            <a href="/#nosotros" class="font-body text-body-md text-light-on-surface hover:underline">Estudio</a>
+            <a href="/#catalogo" class="font-body text-body-md text-light-on-surface hover:underline">Catálogo</a>
+            <a href="/carrito" class="font-body text-body-md text-light-on-surface hover:underline">Carrito</a>
+          </div>
+        </div>
+      </div>
+      <div class="bg-light-primary-container text-light-on-primary-container py-3 px-gutter-md md:px-page-margin">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+          <span class="font-label text-label-sm">© 2026 Filamento Art · Todos los derechos reservados</span>
+          <span class="font-mono text-mono-sm">PLA · PETG · TPU</span>
+        </div>
+      </div>
+    </footer>
+
+    <CartDrawer products={products} client:load />
+    <QuoteModal products={products} client:load />
+  </body>
+</html>

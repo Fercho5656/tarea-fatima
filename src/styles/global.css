@@ -1,0 +1,186 @@
+@import "@fontsource/wix-madefor-display/600.css";
+@import "@fontsource/wix-madefor-display/700.css";
+@import "@fontsource/wix-madefor-display/800.css";
+@import "@fontsource/instrument-sans/400.css";
+@import "@fontsource/instrument-sans/500.css";
+@import "@fontsource/instrument-sans/600.css";
+@import "@fontsource/instrument-sans/700.css";
+@import "@fontsource/spline-sans-mono/400.css";
+@import "@fontsource/spline-sans-mono/500.css";
+@import "@fontsource/spline-sans-mono/600.css";
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-volt: #EFE83F;
+  --color-on-volt: #1A1C18;
+  --color-stone-canvas: #E2E0D8;
+  --color-light-primary: #111310;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #262824;
+  --color-light-on-primary-container: #F3F1E8;
+  --color-light-secondary: #646100;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #EFE83F;
+  --color-light-on-secondary-container: #1A1C18;
+  --color-light-tertiary: #171214;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #2C2628;
+  --color-light-on-tertiary-container: #EBE0E2;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #E4E2DA;
+  --color-light-on-background: #1B1C17;
+  --color-light-surface: #FCF9F1;
+  --color-light-surface-dim: #DCDAD2;
+  --color-light-surface-bright: #FCF9F1;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F6F4EB;
+  --color-light-surface-container: #F0EEE6;
+  --color-light-surface-container-high: #EAE8E0;
+  --color-light-surface-container-highest: #E4E2DA;
+  --color-light-on-surface: #1B1C17;
+  --color-light-surface-variant: #E2E3DC;
+  --color-light-on-surface-variant: #454742;
+  --color-light-outline: #767872;
+  --color-light-outline-variant: #C6C7C0;
+  --color-light-inverse-surface: #262824;
+  --color-light-inverse-on-surface: #F3F1E8;
+  --color-light-inverse-primary: #C6C7C1;
+  --color-light-shadow: #000000;
+  --color-light-scrim: #000000;
+
+  /* Spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 32px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-DEFAULT: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  /* Fonts */
+  --font-display: "Wix Madefor Display", sans-serif;
+  --font-headline: "Wix Madefor Display", sans-serif;
+  --font-title: "Instrument Sans", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-label: "Instrument Sans", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+
+  /* Typography Scale */
+  --text-display-xl: 96px;
+  --text-display-xl--line-height: 96px;
+  --text-display-xl--letter-spacing: -3px;
+  --text-display-xl--font-weight: 800;
+
+  --text-display-xl-mobile: 32px;
+  --text-display-xl-mobile--line-height: 36px;
+  --text-display-xl-mobile--letter-spacing: -1px;
+  --text-display-xl-mobile--font-weight: 800;
+
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 60px;
+  --text-display-lg--letter-spacing: -1.5px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 30px;
+  --text-display-lg-mobile--line-height: 34px;
+  --text-display-lg-mobile--letter-spacing: -0.75px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 42px;
+  --text-headline-lg--letter-spacing: -0.75px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-lg-mobile: 24px;
+  --text-headline-lg-mobile--line-height: 30px;
+  --text-headline-lg-mobile--letter-spacing: -0.5px;
+  --text-headline-lg-mobile--font-weight: 700;
+
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 30px;
+  --text-headline-md--letter-spacing: -0.25px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 26px;
+  --text-title-lg--letter-spacing: -0.15px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 21px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 13px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--letter-spacing: 0.4px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.6px;
+  --text-label-sm--font-weight: 600;
+
+  --text-mono-md: 15px;
+  --text-mono-md--line-height: 20px;
+  --text-mono-md--letter-spacing: -0.2px;
+  --text-mono-md--font-weight: 600;
+
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--letter-spacing: 0.2px;
+  --text-mono-sm--font-weight: 500;
+}
+
+@media print {
+  body > *:not(#quote-modal-root) {
+    display: none !important;
+  }
+
+  #quote-modal-root {
+    position: static !important;
+    inset: auto !important;
+    background: #FFFFFF !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  #quote-modal-backdrop {
+    display: none !important;
+  }
+
+  #quote-modal-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

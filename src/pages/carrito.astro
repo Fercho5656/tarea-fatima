@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CartPageView from '../components/CartPageView.vue';
+import { getSerializedProducts } from '../data/products';
+
+const serializedProducts = await getSerializedProducts();
+---
+
+<Layout
+  title="Carrito de Compras — Filamento Art"
+  description="Gestiona tu carrito de compras, calcula impuestos y genera tu cotización oficial en Filamento Art."
+  activePage="cart"
+  products={serializedProducts}
+>
+  <div class="max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-xl">
+    <CartPageView products={serializedProducts} client:load />
+  </div>
+</Layout>

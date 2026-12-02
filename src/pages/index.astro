@@ -1,0 +1,367 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import ProductCatalog from '../components/ProductCatalog.vue';
+import heroImg from '../assets/images/hero-sculpture.jpg';
+import { getSerializedProducts } from '../data/products';
+
+const serializedProducts = await getSerializedProducts();
+---
+
+<Layout
+  title="Filamento Art — Diseño e Impresión 3D"
+  description="Estudio de diseño paramétrico e impresión 3D. Objetos funcionales, iluminación escultórica y piezas de escritorio en PLA bio-satinado y PETG técnico."
+  activePage="home"
+  products={serializedProducts}
+>
+  <!-- HERO / LANDING PAGE -->
+  <section id="inicio" class="max-w-7xl mx-auto px-gutter-md md:px-page-margin pt-gutter-xl pb-section">
+    <!-- Oversized Editorial Wordmark with Volt Loop -->
+    <div class="flex flex-col gap-gutter-sm mb-gutter-lg">
+      <div class="relative py-2">
+        <div
+          class="hero-volt-ring pointer-events-none hidden md:block absolute -inset-x-3 top-2 bottom-2 rounded-full border-4 border-light-secondary-container"
+          aria-hidden="true"
+        ></div>
+        <h1 class="hero-wordmark relative z-10 font-display text-display-xl-mobile md:text-display-xl text-light-primary uppercase tracking-tight text-balance">
+          FILAMENTO ART
+        </h1>
+      </div>
+
+      <div class="hero-meta flex flex-wrap items-center justify-between gap-gutter-sm border-t border-light-outline-variant pt-gutter-sm">
+        <span class="font-mono text-mono-sm uppercase tracking-wider text-light-on-surface-variant">
+          EST. 2024
+        </span>
+        <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">
+          Diseño Paramétrico &amp; Impresión 3D
+        </span>
+        <span class="font-mono text-mono-sm uppercase tracking-wider text-light-on-surface-variant">
+          Precisión 0.12 mm
+        </span>
+      </div>
+    </div>
+
+    <!-- Hero Visual Showcase -->
+    <div
+      id="hero-stage"
+      class="hero-stage relative rounded-lg overflow-hidden bg-light-surface-container-high border border-light-outline-variant"
+    >
+      <!-- Oversized Background Watermark -->
+      <div
+        class="hero-watermark pointer-events-none select-none absolute inset-x-0 top-6 flex justify-center overflow-hidden z-10"
+        aria-hidden="true"
+      >
+        <span class="font-display text-display-xl text-light-primary/65 uppercase tracking-tight whitespace-nowrap">
+          OBJETOS 3D
+        </span>
+      </div>
+
+      <Image
+        src={heroImg}
+        alt="Piezas de diseño impresas en 3D por Filamento Art sobre fondo cálido"
+        width={1280}
+        height={620}
+        format="webp"
+        quality={85}
+        loading="eager"
+        fetchpriority="high"
+        decoding="sync"
+        class="hero-image w-full h-[460px] md:h-[600px] object-cover"
+      />
+
+      <!-- Floating Spec Callouts -->
+      <div class="hero-callout hidden md:flex items-center gap-gutter-sm absolute top-10 right-10 z-20 rounded-full bg-light-surface-container-lowest/95 border border-light-outline-variant px-4 py-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-light-secondary-container border border-light-primary" aria-hidden="true"></span>
+        <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface">
+          Resolución 0.12 mm
+        </span>
+      </div>
+
+      <div class="hero-callout hidden md:flex items-center gap-gutter-sm absolute top-24 left-10 z-20 rounded-full bg-light-primary-container/95 border border-light-outline px-4 py-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-light-secondary-container" aria-hidden="true"></span>
+        <span class="font-label text-label-sm uppercase tracking-wider text-light-on-primary-container">
+          PLA Bio-Satinado
+        </span>
+      </div>
+
+      <!-- Bottom Gradient Scrim -->
+      <div class="absolute inset-0 bg-gradient-to-t from-light-primary/90 via-light-primary/30 to-transparent z-10"></div>
+
+      <!-- Hero Overlay Content -->
+      <div class="hero-overlay absolute inset-x-0 bottom-0 z-20 p-gutter-lg md:p-gutter-xl flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+        <div class="max-w-xl flex flex-col gap-gutter-sm">
+          <span class="inline-flex w-fit items-center gap-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container px-3 py-1 font-label text-label-sm uppercase tracking-wider">
+            Nueva Colección 2026
+          </span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary text-balance">
+            Diseño paramétrico impreso capa a capa para tu espacio.
+          </h2>
+          <p class="font-body text-body-lg text-light-on-primary-container text-pretty">
+            Diseñamos y fabricamos objetos funcionales, iluminación escultórica y piezas de escritorio en impresión 3D de alta resolución con polímeros sustentables.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+          <a
+            href="#catalogo"
+            class="magnetic-btn inline-flex items-center gap-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface pl-gutter-lg pr-2 py-2 font-label text-label-lg transition-transform duration-150 hover:scale-[1.03]"
+          >
+            <span>Explorar catálogo</span>
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESENTACIÓN DE LA EMPRESA & PROPUESTA DE VALOR -->
+  <section id="nosotros" class="max-w-7xl mx-auto px-gutter-md md:px-page-margin pb-section">
+    <div class="studio-reveal grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start mb-gutter-xl">
+      <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+        <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">
+          Sobre Filamento Art
+        </span>
+        <div class="grid grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+          <div>
+            <div class="font-display text-headline-lg text-light-on-surface tabular-nums">
+              <span class="metric-counter" data-target="1200">1200</span>+
+            </div>
+            <div class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">
+              Piezas impresas
+            </div>
+          </div>
+          <div>
+            <div class="font-display text-headline-lg text-light-on-surface tabular-nums">
+              0.<span class="metric-counter" data-target="12">12</span>mm
+            </div>
+            <div class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">
+              Altura de capa
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+          MÁS QUE CAPAS: OBJETOS DE DISEÑO FABRICADOS CON PRECISIÓN DIGITAL.
+        </h2>
+        <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+          En nuestro estudio combinamos modelado paramétrico y manufactura aditiva para crear piezas duraderas, livianas y sin desperdicio de material. Cada objeto se imprime bajo pedido y se inspecciona manualmente antes del envío.
+        </p>
+      </div>
+    </div>
+
+    <!-- Dark Charcoal 3-Column Feature Strip -->
+    <div class="feature-strip rounded-md bg-light-primary-container text-light-on-primary-container p-gutter-lg md:p-gutter-xl grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+      <div class="feature-item flex flex-col gap-gutter-xs border-b md:border-b-0 md:border-r border-light-outline pb-gutter-md md:pb-0 md:pr-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <svg class="feature-icon w-5 h-5 text-volt shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+          </svg>
+          <h3 class="font-title text-title-md text-light-on-primary-container">PLA Bio-Satinado</h3>
+        </div>
+        <p class="font-body text-body-md text-light-outline-variant text-pretty">
+          Polímero de origen vegetal con textura mate sedosa y colores minerales estables.
+        </p>
+      </div>
+
+      <div class="feature-item flex flex-col gap-gutter-xs border-b md:border-b-0 md:border-r border-light-outline pb-gutter-md md:pb-0 md:pr-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <svg class="feature-icon w-5 h-5 text-volt shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 2v4M12 18v4m-7.07-15.07 2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83" />
+          </svg>
+          <h3 class="font-title text-title-md text-light-on-primary-container">Resolución 0.12 mm</h3>
+        </div>
+        <p class="font-body text-body-md text-light-outline-variant text-pretty">
+          Calibración fina de extrusión para acabados limpios y encastres mecánicos exactos.
+        </p>
+      </div>
+
+      <div class="feature-item flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <svg class="feature-icon w-5 h-5 text-volt shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+            <polyline points="3.29 7 12 12 20.71 7" />
+            <line x1="12" y1="22" x2="12" y2="12" />
+          </svg>
+          <h3 class="font-title text-title-md text-light-on-primary-container">Producción Local</h3>
+        </div>
+        <p class="font-body text-body-md text-light-outline-variant text-pretty">
+          Fabricación responsable sin sobreproducción, con despacho rápido desde nuestro taller.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO DE PRODUCTOS -->
+  <section id="catalogo" class="max-w-7xl mx-auto px-gutter-md md:px-page-margin pb-section">
+    <ProductCatalog products={serializedProducts} client:load />
+  </section>
+</Layout>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!prefersReducedMotion) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // 1. Scroll progress bar
+    gsap.to('#scroll-progress', {
+      scaleX: 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: document.body,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 0.2,
+      },
+    });
+
+    // 2. Hero entrance choreography (no opacity: 0 on LCP elements)
+    const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    heroTl
+      .from('.hero-wordmark', { y: 28, duration: 0.75 })
+      .from('.hero-volt-ring', { scaleX: 0.9, scaleY: 0.78, duration: 0.7, ease: 'expo.out' }, '-=0.55')
+      .from('.hero-meta > span', { y: 10, stagger: 0.08, duration: 0.45 }, '-=0.45')
+      .from('.hero-image', { scale: 1.06, duration: 1.05, ease: 'power2.out' }, '-=0.55')
+      .from('.hero-callout', { y: -16, scale: 0.94, stagger: 0.12, duration: 0.6, ease: 'back.out(1.6)' }, '-=0.7')
+      .from('.hero-overlay', { y: 20, duration: 0.65 }, '-=0.6');
+
+    // 3. Continuous floating levitation on hero callouts
+    gsap.to('.hero-callout', {
+      y: -8,
+      duration: 2.6,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut',
+      stagger: 0.45,
+    });
+
+    // 4. Smooth mousemove parallax on hero stage
+    const heroStage = document.getElementById('hero-stage');
+    if (heroStage) {
+      const wmX = gsap.quickTo('.hero-watermark', 'x', { duration: 0.6, ease: 'power2.out' });
+      const wmY = gsap.quickTo('.hero-watermark', 'y', { duration: 0.6, ease: 'power2.out' });
+      const calloutX = gsap.quickTo('.hero-callout', 'x', { duration: 0.6, ease: 'power2.out' });
+
+      heroStage.addEventListener('mousemove', (e) => {
+        const rect = heroStage.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        wmX(nx * 36);
+        wmY(ny * 18);
+        calloutX(nx * -20);
+      });
+
+      heroStage.addEventListener('mouseleave', () => {
+        wmX(0);
+        wmY(0);
+        calloutX(0);
+      });
+    }
+
+    // 5. ScrollTrigger scrub parallax on hero watermark & image
+    gsap.to('.hero-watermark', {
+      y: 45,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#hero-stage',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true,
+      },
+    });
+
+    // 6. Magnetic hover pull on CTA buttons
+    document.querySelectorAll<HTMLElement>('.magnetic-btn').forEach((btn) => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = (e.clientX - rect.left - rect.width / 2) * 0.2;
+        const y = (e.clientY - rect.top - rect.height / 2) * 0.2;
+        gsap.to(btn, { x, y, duration: 0.3, ease: 'power2.out' });
+      });
+      btn.addEventListener('mouseleave', () => {
+        gsap.to(btn, { x: 0, y: 0, duration: 0.45, ease: 'elastic.out(1, 0.4)' });
+      });
+    });
+
+    // 7. Studio section & metric counters
+    gsap.from('.studio-reveal', {
+      y: 26,
+      duration: 0.7,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '#nosotros',
+        start: 'top 82%',
+        once: true,
+      },
+    });
+
+    document.querySelectorAll<HTMLElement>('.metric-counter').forEach((el) => {
+      const target = Number(el.dataset.target || '0');
+      const obj = { val: 0 };
+      gsap.to(obj, {
+        val: target,
+        duration: 1.4,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '#nosotros',
+          start: 'top 82%',
+          once: true,
+        },
+        onUpdate: () => {
+          el.textContent = String(Math.round(obj.val));
+        },
+      });
+    });
+
+    // 8. Feature strip stagger & icon pop
+    gsap.from('.feature-item', {
+      y: 24,
+      stagger: 0.12,
+      duration: 0.6,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '.feature-strip',
+        start: 'top 85%',
+        once: true,
+      },
+    });
+
+    gsap.from('.feature-icon', {
+      scale: 0.6,
+      rotation: -12,
+      stagger: 0.12,
+      duration: 0.55,
+      ease: 'back.out(1.7)',
+      scrollTrigger: {
+        trigger: '.feature-strip',
+        start: 'top 85%',
+        once: true,
+      },
+    });
+
+    // 9. Initial catalog cards stagger
+    gsap.from('#catalog-grid > article', {
+      y: 26,
+      duration: 0.65,
+      stagger: 0.08,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '#catalog-grid',
+        start: 'top 85%',
+        once: true,
+      },
+    });
+  }
+</script>
